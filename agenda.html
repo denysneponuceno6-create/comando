@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda — Comando OS</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230a0b0e'/%3E%3Cpath d='M20 60 L45 30 L58 30 L38 60 Z' fill='%23e2222d'/%3E%3Crect x='55' y='45' width='30' height='15' rx='3' fill='%23f2f1ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script src="assets/js/guard.js"></script>
+</head>
+<body>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h1>Agenda</h1>
+      <p>Calendário de atendimentos por dia, semana e mês.</p>
+    </div>
+    <button class="btn btn-primary" id="newApptBtn">Novo agendamento</button>
+  </div>
+
+  <div class="tabs" style="margin-bottom:18px;">
+    <button class="tab active" data-view="mes">Mês</button>
+    <button class="tab" data-view="semana">Semana</button>
+    <button class="tab" data-view="dia">Dia</button>
+  </div>
+
+  <div class="card card-pad">
+    <div class="cal-toolbar">
+      <div class="cal-nav-group">
+        <button class="btn-icon btn-secondary" id="calPrev"></button>
+        <div class="cal-month-label" id="calLabel">—</div>
+        <button class="btn-icon btn-secondary" id="calNext"></button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="calToday">Hoje</button>
+    </div>
+    <div id="calContainer"></div>
+  </div>
+
+  <div class="card" style="margin-top:18px;" id="dayPanel">
+    <div class="card-head">
+      <div>
+        <h3 id="dayPanelTitle">Selecione um dia</h3>
+        <div class="card-head-sub" id="dayPanelSub"></div>
+      </div>
+    </div>
+    <div style="padding:6px 20px 18px;" id="dayPanelList"></div>
+  </div>
+</div>
+
+<!-- MODAL: novo/editar agendamento -->
+<div class="modal-overlay" id="apptModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="apptModalTitle">Novo agendamento</h3>
+      <button class="icon-btn" id="apptModalCloseIcon" data-close-modal="apptModal"></button>
+    </div>
+    <div class="modal-body">
+      <form id="apptForm">
+        <input type="hidden" id="apptId">
+        <div class="field">
+          <label for="apptClient">Cliente</label>
+          <select class="select" id="apptClient" required></select>
+        </div>
+        <div class="field">
+          <label for="apptService">Serviço</label>
+          <select class="select" id="apptService" required></select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="apptDate">Data</label>
+            <input class="input" type="date" id="apptDate" required>
+          </div>
+          <div class="field">
+            <label for="apptTime">Horário</label>
+            <input class="input" type="time" id="apptTime" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="apptResponsible">Responsável</label>
+          <select class="select" id="apptResponsible" required></select>
+        </div>
+        <div class="field">
+          <label for="apptStatus">Status</label>
+          <select class="select" id="apptStatus">
+            <option value="pendente">Pendente</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="em_atendimento">Em atendimento</option>
+            <option value="concluido">Concluído</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="apptNotes">Observações</label>
+          <textarea class="textarea" id="apptNotes" placeholder="Detalhes do atendimento…"></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal="apptModal">Cancelar</button>
+      <button class="btn btn-primary" id="apptSaveBtn">Salvar agendamento</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/pages/agenda.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu perfil — Comando OS</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230a0b0e'/%3E%3Cpath d='M20 60 L45 30 L58 30 L38 60 Z' fill='%23e2222d'/%3E%3Crect x='55' y='45' width='30' height='15' rx='3' fill='%23f2f1ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script src="assets/js/guard.js"></script>
+</head>
+<body>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h1>Meu perfil</h1>
+      <p>Suas informações de acesso ao sistema.</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card card-pad">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+        <div class="avatar avatar-lg" id="profileAvatar"></div>
+        <div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:17px;" id="profileName"></div>
+          <span class="badge" id="profileRoleBadge" style="margin-top:6px;"></span>
+        </div>
+      </div>
+
+      <form id="profileForm">
+        <div class="field">
+          <label for="pfName">Nome completo</label>
+          <input class="input" id="pfName" required>
+        </div>
+        <div class="field">
+          <label for="pfEmail">E-mail</label>
+          <input class="input" type="email" id="pfEmail" disabled>
+          <div class="field-hint">O e-mail de acesso é gerenciado por um administrador.</div>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+      </form>
+    </div>
+
+    <div class="card card-pad">
+      <h3 style="margin-bottom:4px;">Segurança da conta</h3>
+      <p class="card-head-sub" style="margin-bottom:18px;">Altere sua senha de acesso periodicamente.</p>
+      <form id="passwordForm">
+        <div class="field">
+          <label for="pfCurrentPass">Senha atual</label>
+          <input class="input" type="password" id="pfCurrentPass" required>
+        </div>
+        <div class="field">
+          <label for="pfNewPass">Nova senha</label>
+          <input class="input" type="password" id="pfNewPass" required minlength="8">
+        </div>
+        <button type="submit" class="btn btn-secondary">Atualizar senha</button>
+      </form>
+      <hr class="divider">
+      <div class="setting-row">
+        <div class="lbl"><strong>Sessão atual</strong><span id="sessionInfo"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/pages/perfil.js"></script>
+</body>
+</html>

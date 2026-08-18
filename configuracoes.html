@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Configurações — Comando OS</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230a0b0e'/%3E%3Cpath d='M20 60 L45 30 L58 30 L38 60 Z' fill='%23e2222d'/%3E%3Crect x='55' y='45' width='30' height='15' rx='3' fill='%23f2f1ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script src="assets/js/guard.js"></script>
+</head>
+<body>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h1>Configurações</h1>
+      <p>Área exclusiva do administrador — parâmetros globais do sistema.</p>
+    </div>
+  </div>
+
+  <div class="settings-grid">
+    <div class="settings-nav" id="settingsNav">
+      <button class="active" data-tab="geral">Geral</button>
+      <button data-tab="operacao">Operação</button>
+      <button data-tab="notificacoes">Notificações</button>
+      <button data-tab="seguranca">Segurança</button>
+      <button data-tab="dados">Dados e sistema</button>
+    </div>
+
+    <div>
+      <div class="card card-pad settings-section active" id="tab-geral">
+        <h3 style="margin-bottom:16px;">Identidade e contato</h3>
+        <p class="field-hint" style="margin-bottom:14px;">Estes dados alimentam diretamente o agendamento público (site) e os documentos internos.</p>
+        <div class="setting-row">
+          <div class="lbl"><strong>WhatsApp</strong><span>Somente números, com DDI+DDD (ex.: 5563999999999)</span></div>
+          <input class="input" style="max-width:260px;" id="cfgWhatsapp" required pattern="\d{10,15}">
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Endereço</strong><span>Exibido para clientes no site/agendamento</span></div>
+          <input class="input" style="max-width:320px;" id="cfgAddress" maxlength="300">
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Telefone (exibição)</strong><span>Formato livre, só para mostrar ao cliente</span></div>
+          <input class="input" style="max-width:220px;" id="cfgPhoneDisplay" maxlength="40">
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Horário (texto de exibição)</strong><span>Ex.: "Segunda a sábado"</span></div>
+          <input class="input" style="max-width:220px;" id="cfgHoursDisplay" maxlength="100">
+        </div>
+        <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" id="saveGeralBtn">Salvar identidade e contato</button>
+        </div>
+      </div>
+
+      <div class="card card-pad settings-section" id="tab-operacao">
+        <h3 style="margin-bottom:16px;">Parâmetros de operação</h3>
+        <div class="setting-row">
+          <div class="lbl"><strong>Intervalo entre horários</strong><span>Duração de cada slot de agenda (min)</span></div>
+          <input class="input" type="number" min="5" max="240" style="max-width:120px;" id="cfgSlotStep">
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Capacidade por horário</strong><span>Quantos atendimentos simultâneos por slot</span></div>
+          <input class="input" type="number" min="1" max="50" style="max-width:120px;" id="cfgMaxPerSlot">
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Horário de funcionamento</strong><span>Abertura e fechamento</span></div>
+          <div style="display:flex;gap:8px;">
+            <input class="input" type="time" style="max-width:120px;" id="cfgOpenTime">
+            <input class="input" type="time" style="max-width:120px;" id="cfgCloseTime">
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Intervalo de almoço</strong><span>Nenhum horário é aberto neste período</span></div>
+          <div style="display:flex;gap:8px;">
+            <input class="input" type="time" style="max-width:120px;" id="cfgLunchStart">
+            <input class="input" type="time" style="max-width:120px;" id="cfgLunchEnd">
+          </div>
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Dias de funcionamento</strong><span>Selecione os dias em que a loja atende</span></div>
+          <div id="cfgOpenDays" style="display:flex;gap:10px;flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:4px;font-size:12.5px;"><input type="checkbox" value="0"> Dom</label>
+            <label style="display:flex;align-items:center;gap:4px;font-size:12.5px;"><input type="checkbox" value="1"> Seg</label>
+            <label style="display:flex;align-items:center;gap:4px;font-size:12.5px;"><input type="checkbox" value="2"> Ter</label>
+            <label style="display:flex;align-items:center;gap:4px;font-size:12.5px;"><input type="checkbox" value="3"> Qua</label>
+            <label style="display:flex;align-items:center;gap:4px;font-size:12.5px;"><input type="checkbox" value="4"> Qui</label>
+            <label style="display:flex;align-items:center;gap:4px;font-size:12.5px;"><input type="checkbox" value="5"> Sex</label>
+            <label style="display:flex;align-items:center;gap:4px;font-size:12.5px;"><input type="checkbox" value="6"> Sáb</label>
+          </div>
+        </div>
+        <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" id="saveOperacaoBtn">Salvar operação</button>
+        </div>
+      </div>
+
+      <div class="card card-pad settings-section" id="tab-notificacoes">
+        <h3 style="margin-bottom:16px;">Notificações</h3>
+        <div class="setting-row">
+          <div class="lbl"><strong>Novo agendamento</strong><span>Notificar equipe ao receber um novo agendamento</span></div>
+          <label class="switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Cancelamentos</strong><span>Notificar responsável ao cancelar um atendimento</span></div>
+          <label class="switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Resumo diário</strong><span>Enviar resumo da operação ao fim do dia</span></div>
+          <label class="switch"><input type="checkbox"><span class="track"></span><span class="thumb"></span></label>
+        </div>
+        <div class="field-hint" style="margin-top:10px;">Envio de notificações (e-mail/push) ainda não está implementado no backend — estas opções são apenas uma prévia da interface.</div>
+      </div>
+
+      <div class="card card-pad settings-section" id="tab-seguranca">
+        <h3 style="margin-bottom:16px;">Segurança</h3>
+        <div class="setting-row">
+          <div class="lbl"><strong>Expiração de sessão por inatividade</strong><span>Tempo até logout automático</span></div>
+          <select class="select" style="max-width:160px;"><option>20 minutos</option><option>30 minutos</option><option>1 hora</option></select>
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Bloqueio após tentativas inválidas</strong><span>Bloqueia a conta após múltiplas tentativas de login</span></div>
+          <label class="switch"><input type="checkbox" checked><span class="track"></span><span class="thumb"></span></label>
+        </div>
+        <div class="setting-row">
+          <div class="lbl"><strong>Exigir troca periódica de senha</strong><span>A cada 90 dias</span></div>
+          <label class="switch"><input type="checkbox"><span class="track"></span><span class="thumb"></span></label>
+        </div>
+        <div class="field-hint" style="margin-top:10px;">Estas regras precisam ser reforçadas no backend — nenhuma configuração de segurança tem efeito real sendo aplicada apenas no navegador.</div>
+      </div>
+
+      <div class="card card-pad settings-section" id="tab-dados">
+        <h3 style="margin-bottom:16px;">Dados e sistema</h3>
+        <div class="setting-row">
+          <div class="lbl"><strong>Versão do sistema</strong><span>Comando OS</span></div>
+          <span class="cell-muted">v1.0.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/pages/configuracoes.js"></script>
+</body>
+</html>

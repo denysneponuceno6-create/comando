@@ -1,0 +1,127 @@
+/* =========================================================
+   PAGE-SPECIFIC
+   ========================================================= */
+
+/* ---------- LOGIN ---------- */
+.login-screen{
+  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+}
+.login-side{
+  background:
+    radial-gradient(circle at 20% 15%, rgba(226,34,45,.16), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(61,139,242,.08), transparent 50%),
+    var(--bg-1);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:48px;border-right:1px solid var(--border-0);
+}
+.login-side .mark-row{display:flex;align-items:center;gap:12px}
+.login-side .mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(160deg,var(--red-500),var(--red-700));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px -6px var(--red-glow)}
+.login-side .mark svg{width:20px;height:20px}
+.login-side .brand-name{font-family:var(--font-display);font-weight:700;font-size:17px}
+.login-side .brand-name small{display:block;font-size:11px;color:var(--text-2);font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+
+.login-side .pitch h2{font-size:clamp(24px,2.6vw,34px);line-height:1.2;max-width:420px;margin-bottom:14px}
+.login-side .pitch p{color:var(--text-1);max-width:380px;font-size:var(--fs-sm)}
+
+.login-stats{display:flex;gap:28px}
+.login-stats div strong{display:block;font-family:var(--font-display);font-size:22px}
+.login-stats div span{font-size:11px;color:var(--text-2)}
+
+.login-form-wrap{display:flex;align-items:center;justify-content:center;padding:40px}
+.login-form{width:100%;max-width:360px}
+.login-form h1{font-size:24px;margin-bottom:6px}
+.login-form .lede{color:var(--text-1);font-size:var(--fs-sm);margin-bottom:28px}
+.login-form .form-foot{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.login-form .form-foot a{font-size:12.5px;color:var(--text-1)}
+.login-form .form-foot a:hover{color:var(--red-500)}
+.login-error{
+  display:none;align-items:center;gap:8px;background:rgba(226,34,45,.1);border:1px solid rgba(226,34,45,.28);
+  color:#f27b82;font-size:12.5px;padding:10px 12px;border-radius:var(--radius-sm);margin-bottom:16px;
+}
+.login-error.show{display:flex}
+.login-error svg{width:15px;height:15px;flex-shrink:0}
+.demo-creds{margin-top:26px;padding:14px;border:1px dashed var(--border-2);border-radius:var(--radius-sm);font-size:11.5px;color:var(--text-2)}
+.demo-creds code{color:var(--text-1);font-family:var(--font-mono)}
+.demo-creds strong{display:block;color:var(--text-1);margin-bottom:6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+
+@media (max-width:900px){
+  .login-screen{grid-template-columns:1fr}
+  .login-side{display:none}
+}
+
+/* ---------- CALENDAR / AGENDA ---------- */
+.cal-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+.cal-nav-group{display:flex;align-items:center;gap:6px}
+.cal-month-label{font-family:var(--font-display);font-weight:700;font-size:16.5px;min-width:150px}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--border-0);border-radius:var(--radius-lg);overflow:hidden}
+.week-grid .dow{background:var(--bg-2);text-align:center;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-2);padding:10px 0;border-bottom:1px solid var(--border-0)}
+.day-cell{
+  background:var(--bg-2);min-height:112px;padding:8px;border-right:1px solid var(--border-0);border-bottom:1px solid var(--border-0);
+  display:flex;flex-direction:column;gap:5px;cursor:pointer;transition:background .12s var(--ease);
+}
+.day-cell:hover{background:var(--bg-3)}
+.day-cell:nth-child(7n){border-right:none}
+.day-cell .d-num{font-size:12.5px;font-weight:600;color:var(--text-1)}
+.day-cell.today .d-num{color:#fff;background:var(--red-500);width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.day-cell.other-month{opacity:.35}
+.day-cell.past{opacity:.55}
+.day-chip{font-size:10.5px;padding:2px 6px;border-radius:5px;background:var(--bg-4);color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:2px solid var(--grey-500)}
+.day-chip.st-pendente{border-color:var(--amber-500)}
+.day-chip.st-confirmado{border-color:var(--blue-500)}
+.day-chip.st-em_atendimento{border-color:var(--red-500)}
+.day-chip.st-concluido{border-color:var(--green-500)}
+.day-chip.st-cancelado{border-color:var(--grey-500);opacity:.6;text-decoration:line-through}
+.day-more{font-size:10.5px;color:var(--text-2);padding-left:2px}
+
+.day-list{display:flex;flex-direction:column;gap:10px}
+.slot-row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border-0)}
+.slot-time{font-family:var(--font-mono);font-size:12.5px;color:var(--text-1);width:52px;flex-shrink:0;padding-top:2px}
+.slot-card{flex:1;background:var(--bg-3);border:1px solid var(--border-1);border-radius:var(--radius-sm);padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- LOG / TIMELINE ---------- */
+.log-row{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--border-0)}
+.log-row:last-child{border-bottom:none}
+.log-icon{width:32px;height:32px;border-radius:8px;background:var(--bg-3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.log-icon svg{width:15px;height:15px;color:var(--text-1)}
+.log-body{flex:1;min-width:0}
+.log-title{font-size:12.5px;color:var(--text-0)}
+.log-title strong{font-weight:600}
+.log-meta{font-size:11px;color:var(--text-2);margin-top:3px}
+
+/* ---------- SETTINGS ---------- */
+.settings-grid{display:grid;grid-template-columns:220px 1fr;gap:22px}
+.settings-nav{display:flex;flex-direction:column;gap:2px}
+.settings-nav button{padding:9px 12px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;color:var(--text-1);text-align:left}
+.settings-nav button:hover{background:var(--bg-3)}
+.settings-nav button.active{background:var(--bg-3);color:var(--text-0);font-weight:600}
+.settings-section{display:none}
+.settings-section.active{display:block}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--border-0)}
+.setting-row:last-child{border-bottom:none}
+.setting-row .lbl strong{display:block;font-size:13.5px;font-weight:600;color:var(--text-0)}
+.setting-row .lbl span{font-size:12px;color:var(--text-2)}
+@media (max-width:800px){.settings-grid{grid-template-columns:1fr}.settings-nav{flex-direction:row;overflow-x:auto}}
+
+/* ---------- REPORTS ---------- */
+.bar-chart{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:10px}
+.bar-chart .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar-chart .bar{width:100%;max-width:34px;background:linear-gradient(180deg,var(--red-500),var(--red-700));border-radius:5px 5px 2px 2px;transition:height .4s var(--ease)}
+.bar-chart .bar-label{font-size:10.5px;color:var(--text-2)}
+.donut-legend{display:flex;flex-direction:column;gap:10px}
+.donut-legend-item{display:flex;align-items:center;gap:9px;font-size:12.5px}
+.donut-legend-item .sw{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.donut-legend-item .val{margin-left:auto;font-weight:700;color:var(--text-0)}
+
+/* ---------- MOBILE TABLE -> CARD ---------- */
+@media (max-width:760px){
+  .data-table thead{display:none}
+  .data-table tr{display:block;border-bottom:8px solid var(--bg-0)}
+  .data-table td{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--border-0);padding:10px 14px}
+  .data-table td::before{content:attr(data-label);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-2)}
+  .data-table td:last-child{justify-content:flex-end}
+  .data-table td:last-child::before{display:none}
+  .week-grid{grid-template-columns:1fr}
+  .week-grid .dow:not(:first-child){display:none}
+  .day-cell{min-height:auto}
+}

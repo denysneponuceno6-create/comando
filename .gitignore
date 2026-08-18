@@ -1,0 +1,52 @@
+# =========================================================================
+# O que NUNCA vai para o GitHub
+# =========================================================================
+
+# Variáveis de ambiente reais (senhas, DATABASE_URL, SESSION_SECRET).
+# O .env.example é a exceção: ele é o modelo, sem valores reais.
+.env
+.env.*
+!.env.example
+
+# Dependências — o Render reinstala a partir do package-lock.json
+node_modules/
+backend/node_modules/
+
+# Backups do banco — contêm TODOS os dados pessoais dos clientes e os
+# hashes de senha da equipe. Versionar isso seria um vazamento de dados
+# (e violação de LGPD), mesmo em repositório privado, e o histórico do
+# Git torna a remoção difícil.
+backups/
+backend/backups/
+*.dump
+*.sql.gz
+*.pre-restore-*
+
+# Bancos locais em arquivo — resquício da versão SQLite. O sistema usa
+# PostgreSQL; nenhum arquivo de banco deve existir no repositório.
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Logs e temporários
+*.log
+npm-debug.log*
+logs/
+tmp/
+.cache/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Certificados e chaves — nunca no repositório
+*.pem
+*.key
+*.p12
+*.pfx

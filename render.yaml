@@ -1,0 +1,86 @@
+# =========================================================================
+# Blueprint do Render — Web Service (Node) + PostgreSQL gerenciado
+# =========================================================================
+# Arquitetura:
+#
+#   GitHub -> Render Web Service (Node/Express) -> Render PostgreSQL
+#
+# Os dados vivem no PostgreSQL, FORA do contêiner da aplicação. Por isso
+# sobrevivem a deploy, reinício, hibernação e reconstrução do serviço —
+# diferente da versão anterior, que usava um arquivo SQLite em disco.
+#
+# Não é mais necessário Persistent Disk (e o bloco "disk:" foi removido):
+# a persistência é responsabilidade do banco gerenciado.
+#
+# As migrations rodam automaticamente no start da aplicação (ver
+# src/server.js). São idempotentes e nunca apagam dados, então atualizar
+# o código não destrói o que já existe.
+# =========================================================================
+
+databases:
+  - name: comando-db
+    databaseName: comando
+    user: comando
+    # O plano gratuito de PostgreSQL do Render EXPIRA após um período e o
+    # banco é removido — adequado apenas para testes. Para uso diário da
+    # empresa, use um plano pago. Confirme planos e prazos atuais em
+    # https://render.com/docs/postgresql — isso muda com o tempo.
+    plan: free
+
+services:
+  - type: web
+    name: comando-os
+    runtime: node
+    plan: free
+    rootDir: backend
+    # Não há etapa de build: o frontend é HTML/CSS/JS estático servido
+    # pelo próprio Express. `npm ci` é preferível a `npm install` em CI
+    # por ser reprodutível (respeita o package-lock.json).
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      # Conexão com o banco acima — preenchida automaticamente pelo
+      # Render. A senha nunca aparece no repositório.
+      - key: DATABASE_URL
+        fromDatabase:
+          name: comando-db
+          property: connectionString
+
+      - key: NODE_ENV
+        value: production
+
+      # Obrigatório em produção: os cookies de sessão só trafegam via HTTPS.
+      - key: COOKIE_SECURE
+        value: "true"
+
+      # Gerado pelo Render e nunca versionado.
+      - key: SESSION_SECRET
+        generateValue: true
+
+      - key: SEED_ADMIN_USER
+        value: admin@comando.com
+
+      # sync: false = o Render pede o valor na criação do serviço.
+      # NUNCA colocar a senha aqui. Troque-a no primeiro acesso.
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+
+      - key: SEED_ADMIN_ROLE
+        value: admin
+
+      - key: LOGIN_MAX_ATTEMPTS
+        value: "5"
+
+      - key: LOGIN_LOCKOUT_MINUTES
+        value: "15"
+
+      - key: SESSION_IDLE_TIMEOUT_MINUTES
+        value: "30"
+
+      # Ajuste após o primeiro deploy para a URL real gerada pelo Render.
+      # Como o frontend é servido pelo mesmo serviço (mesma origem), este
+      # valor não afeta o login — a aplicação sempre aceita a própria
+      # origem. Ele restringe chamadas vindas de OUTROS domínios.
+      - key: CORS_ORIGIN
+        value: https://comando-os.onrender.com

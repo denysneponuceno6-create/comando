@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colaboradores — Comando OS</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230a0b0e'/%3E%3Cpath d='M20 60 L45 30 L58 30 L38 60 Z' fill='%23e2222d'/%3E%3Crect x='55' y='45' width='30' height='15' rx='3' fill='%23f2f1ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script src="assets/js/guard.js"></script>
+</head>
+<body>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h1>Colaboradores</h1>
+      <p>Área exclusiva do administrador — gestão de usuários e permissões.</p>
+    </div>
+    <button class="btn btn-primary" id="newUserBtn">Novo colaborador</button>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Colaborador</th><th>E-mail</th><th>Nível de acesso</th><th>Status</th><th>Último acesso</th><th></th></tr>
+        </thead>
+        <tbody id="userTbody"></tbody>
+      </table>
+    </div>
+    <div id="emptyState"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="userModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="userModalTitle">Novo colaborador</h3>
+      <button class="icon-btn" id="userModalCloseIcon" data-close-modal="userModal"></button>
+    </div>
+    <div class="modal-body">
+      <form id="userForm">
+        <input type="hidden" id="userId">
+        <div class="field">
+          <label for="userName">Nome completo</label>
+          <input class="input" id="userName" required>
+        </div>
+        <div class="field">
+          <label for="userEmail">E-mail corporativo</label>
+          <input class="input" type="email" id="userEmail" required>
+        </div>
+        <div class="field">
+          <label for="userPassword">Senha temporária</label>
+          <input class="input" type="text" id="userPassword" placeholder="Deixe em branco para manter a senha atual" minlength="8">
+          <div class="field-hint">Em produção, isto dispara um convite por e-mail — a senha nunca é definida pelo administrador em texto puro.</div>
+        </div>
+        <div class="field">
+          <label for="userRole">Nível de acesso</label>
+          <select class="select" id="userRole">
+            <option value="colaborador">Colaborador</option>
+            <option value="vendedor">Vendedor</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <div class="setting-row" style="padding:4px 0;">
+          <div class="lbl"><strong>Conta ativa</strong><span>Desative para bloquear o acesso imediatamente</span></div>
+          <label class="switch"><input type="checkbox" id="userActive" checked><span class="track"></span><span class="thumb"></span></label>
+        </div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal="userModal">Cancelar</button>
+      <button class="btn btn-danger" id="userDeleteBtn" style="margin-right:auto;">Remover</button>
+      <button class="btn btn-primary" id="userSaveBtn">Salvar colaborador</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/pages/colaboradores.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* =========================================================
+   TOKENS — Comando OS
+   Sistema interno de operação. Paleta escura, alto contraste,
+   vermelho como cor de comando (ação/atenção), tipografia dupla:
+   Sora para hierarquia (marca, títulos de página) e Inter para
+   toda a densidade de dados (tabelas, formulários, texto).
+   ========================================================= */
+:root{
+  /* --- superfícies --- */
+  --bg-0:#0a0b0e;      /* fundo geral da aplicação */
+  --bg-1:#101217;      /* sidebar / topbar */
+  --bg-2:#15171d;      /* cards, painéis */
+  --bg-3:#1b1e26;      /* elevado: hover, inputs */
+  --bg-4:#22252e;      /* elevado 2: popovers, modais */
+
+  --border-0:rgba(255,255,255,.06);
+  --border-1:rgba(255,255,255,.10);
+  --border-2:rgba(255,255,255,.16);
+
+  /* --- texto --- */
+  --text-0:#f2f1ee;    /* primário */
+  --text-1:#a6abb5;    /* secundário */
+  --text-2:#6b7078;    /* terciário / placeholder */
+
+  /* --- marca / ação --- */
+  --red-500:#e2222d;
+  --red-600:#c81b26;
+  --red-700:#a3161f;
+  --red-glow:rgba(226,34,45,.28);
+
+  /* --- estados operacionais --- */
+  --amber-500:#e2a71f;
+  --amber-glow:rgba(226,167,31,.16);
+  --blue-500:#3d8bf2;
+  --blue-glow:rgba(61,139,242,.16);
+  --green-500:#28b16d;
+  --green-glow:rgba(40,177,109,.16);
+  --grey-500:#7d828b;
+  --grey-glow:rgba(125,130,139,.14);
+
+  /* --- tipografia --- */
+  --font-display:'Sora', 'Inter', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+
+  /* --- escala --- */
+  --fs-2xs:11px;
+  --fs-xs:12.5px;
+  --fs-sm:13.5px;
+  --fs-md:14.5px;
+  --fs-lg:16px;
+  --fs-xl:19px;
+  --fs-2xl:24px;
+  --fs-3xl:30px;
+
+  /* --- forma --- */
+  --radius-sm:6px;
+  --radius-md:10px;
+  --radius-lg:14px;
+  --radius-full:999px;
+
+  /* --- sombra --- */
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35);
+  --shadow-md:0 8px 24px -8px rgba(0,0,0,.55);
+  --shadow-lg:0 20px 48px -16px rgba(0,0,0,.65);
+
+  /* --- layout --- */
+  --sidebar-w:248px;
+  --sidebar-w-collapsed:76px;
+  --topbar-h:64px;
+
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+
+@media (prefers-color-scheme: light){
+  /* Sistema é deliberadamente escuro (requisito do briefing) — mantém tokens fixos */
+}

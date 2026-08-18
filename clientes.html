@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clientes — Comando OS</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230a0b0e'/%3E%3Cpath d='M20 60 L45 30 L58 30 L38 60 Z' fill='%23e2222d'/%3E%3Crect x='55' y='45' width='30' height='15' rx='3' fill='%23f2f1ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<script src="assets/js/guard.js"></script>
+</head>
+<body>
+
+<div id="page-content">
+  <div class="page-head">
+    <div>
+      <h1>Clientes</h1>
+      <p>Consulta e gerenciamento da base de clientes.</p>
+    </div>
+    <button class="btn btn-primary" id="newClientBtn">Novo cliente</button>
+  </div>
+
+  <div class="filter-bar">
+    <div class="input-icon-wrap search">
+      <span id="searchIcon"></span>
+      <input class="input" id="searchInput" placeholder="Buscar por nome, telefone ou placa…">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>Nome</th><th>Telefone</th><th>Veículo</th><th>Placa</th><th>Último atendimento</th><th></th></tr>
+        </thead>
+        <tbody id="clientTbody"></tbody>
+      </table>
+    </div>
+    <div id="emptyState"></div>
+  </div>
+</div>
+
+<!-- MODAL: ficha do cliente -->
+<div class="modal-overlay" id="clientModal">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <h3 id="clientModalTitle">Ficha do cliente</h3>
+      <button class="icon-btn" id="clientModalCloseIcon" data-close-modal="clientModal"></button>
+    </div>
+    <div class="modal-body">
+      <form id="clientForm">
+        <input type="hidden" id="clientId">
+        <div class="field-row">
+          <div class="field">
+            <label for="clientName">Nome completo</label>
+            <input class="input" id="clientName" required>
+          </div>
+          <div class="field">
+            <label for="clientPhone">Telefone</label>
+            <input class="input" id="clientPhone" placeholder="(63) 90000-0000" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="clientVehicle">Veículo</label>
+            <input class="input" id="clientVehicle" placeholder="Ex.: HB20 2021">
+          </div>
+          <div class="field">
+            <label for="clientPlate">Placa</label>
+            <input class="input" id="clientPlate" placeholder="ABC1D23">
+          </div>
+        </div>
+        <div class="field">
+          <label for="clientNotes">Observações</label>
+          <textarea class="textarea" id="clientNotes" placeholder="Preferências, particularidades…"></textarea>
+        </div>
+      </form>
+
+      <hr class="divider">
+      <h4 style="font-size:13.5px;color:var(--text-1);margin-bottom:10px;">Histórico de atendimentos</h4>
+      <div id="clientHistory"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal="clientModal">Fechar</button>
+      <button class="btn btn-primary" id="clientSaveBtn">Salvar cliente</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/db.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/pages/clientes.js"></script>
+</body>
+</html>
